@@ -1,0 +1,28 @@
+def is_palindrome(s):
+    return s == s[::-1]
+
+def main():
+    user_input = input("Enter a word or number: ")
+
+    # Check if input is numeric
+    # This is the argument and parameter inside of the code for the palindromes.
+    if user_input.isdigit():
+        binary_equiv = bin(int(user_input))[2:]  # Convert to binary and strip '0b'
+        input_palindrome = is_palindrome(user_input)
+        binary_palindrome = is_palindrome(binary_equiv)
+
+    # This is print after the execution. 
+        print(f"\n You entered a number: {user_input}")
+        print(f"Binary equivalent: {binary_equiv}")
+        print(f"Is the number a palindrome? {'Yes' if input_palindrome else 'No'}")
+        print(f"Is the binary a palindrome? {'Yes' if binary_palindrome else 'No'}")
+
+    else:
+        input_palindrome = is_palindrome(user_input)
+
+        print(f"\n You entered a word: {user_input}")
+        print(f"Is the word a palindrome? {'Yes' if input_palindrome else 'No'}")
+        print("Binary conversion skipped (input is not numeric).")
+
+if __name__ == "__main__":
+    main()
